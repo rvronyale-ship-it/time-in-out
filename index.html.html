@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Time In / Time Out</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        text-align: center;
+        padding: 40px;
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    button {
+        padding: 15px 25px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .in { background: #28a745; color: white; }
+    .out { background: #dc3545; color: white; }
+
+    .card {
+        margin-top: 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        display: inline-block;
+        min-width: 300px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        padding: 8px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+</head>
+<body>
+
+<h1>Time In / Time Out System</h1>
+
+<button class="in" onclick="timeIn()">Time In</button>
+<button class="out" onclick="timeOut()">Time Out</button>
+
+<div class="card">
+    <h3>Logs</h3>
+    <ul id="logList"></ul>
+</div>
+
+<script>
+function getTime() {
+    return new Date().toLocaleString();
+}
+
+function loadLogs() {
+    const logs = JSON.parse(localStorage.getItem("logs") || "[]");
+    const list = document.getElementById("logList");
+    list.innerHTML = "";
+
+    logs.forEach(log => {
+        const li = document.createElement("li");
+        li.textContent = log;
+        list.appendChild(li);
+    });
+}
+
+function saveLog(entry) {
+    const logs = JSON.parse(localStorage.getItem("logs") || "[]");
+    logs.unshift(entry);
+    localStorage.setItem("logs", JSON.stringify(logs));
+    loadLogs();
+}
+
+function timeIn() {
+    saveLog("🟢 Time In: " + getTime());
+}
+
+function timeOut() {
+    saveLog("🔴 Time Out: " + getTime());
+}
+
+loadLogs();
+</script>
+
+</body>
+</html>
